@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Riwayat Pesanan | LaperPool</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700;0,800&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #fdf5e6;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            color: #4a0e0e;
+        }
+
+        .navbar-custom {
+            background-color: #a31d1d !important;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            position: relative;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .brand-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-style: italic;
+            color: #ffffff !important;
+            font-size: 1.6rem;
+            text-decoration: none;
+            text-shadow: 1px 1px 0 #000, 2px 2px 0 #000;
+            margin: 0;
+        }
+
+        .brand-logo {
+            height: 150px;
+            width: auto;
+        }
+
+        .nav-btn {
+            color: #ffffff !important;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 20px !important;
+            border-radius: 50px;
+            transition: 0.3s;
+            text-decoration: none;
+            border: 1px solid transparent;
+            font-style: normal !important;
+        }
+
+        .nav-btn.active-page {
+            background-color: #ffffff;
+            color: #a31d1d !important;
+        }
+
+        .nav-btn.outlined {
+            border: 1px solid #ffffff;
+            margin-left: 10px;
+        }
+
+        .nav-btn.outlined:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-logout-white {
+            background-color: #ffffff;
+            color: #a31d1d !important;
+            border-radius: 50px;
+            padding: 8px 25px;
+            font-weight: 800;
+            border: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-logout-white:hover {
+            background-color: #f2c94c;
+            color: #4a0e0e !important;
+        }
+
+        .card-history {
+            background-color: #ffffff;
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card-history:hover {
+            transform: translateY(-5px);
+        }
+
+        .text-maroon {
+            color: #a31d1d;
+        }
+
+        .badge-status {
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-lunas {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        h2 {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: #f2c94c;
+            bottom: -8px;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .label-custom {
+            color: #6d4c41;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 991px) {
+            .brand-text {
+                font-size: 1.3rem;
+            }
+
+            .navbar-nav {
+                padding: 20px 0;
+                gap: 10px;
+            }
+
+            .nav-btn.outlined {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+            <img src="/images/logo-laperpool.png" alt="LaperPool Logo" class="brand-logo">
+            <span class="brand-text">LaperPool</span>
+        </a>
+        
+        <button class="navbar-toggler border-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link nav-btn" href="/">HOME</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-btn" href="/menu">MENU</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-btn active-page" href="/history">RIWAYAT</a>
+                </li>
+                <li class="nav-item" th:if="${session.role == 'ADMIN'}">
+                    <a class="nav-link nav-btn" href="/admin">ADMIN</a>
+                </li>
+            </ul>
+
+            <div class="d-flex justify-content-center">
+                <a href="/logout" class="btn btn-logout-white">LOGOUT</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <h2 class="fw-bold text-maroon">Riwayat Pesanan</h2>
+
+    <div th:if="${#lists.isEmpty(historyList)}" class="alert shadow-sm border-0 mt-4" style="background-color: #fff3cd; border-radius: 15px;">
+        Belum ada riwayat pesanan. Yuk, cari menu sehatmu hari ini!
+    </div>
+
+    <div class="row g-4 mt-2" th:if="${!#lists.isEmpty(historyList)}">
+        <div class="col-md-6" th:each="trx : ${historyList}">
+            <div class="card-history p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="fw-bold mb-0 text-maroon" th:text="${trx.langganan.menu != null ? trx.langganan.menu.namaPaket : '-'}">Nama Paket</h5>
+                    <span class="badge-status" 
+                          th:classappend="${trx.statusPembayaran == 'LUNAS' ? 'status-lunas' : 'status-pending'}"
+                          th:text="${trx.statusPembayaran}">
+                        STATUS
+                    </span>
+                </div>
+
+                <hr class="text-muted opacity-25">
+
+                <div class="row">
+                    <div class="col-6 mb-2">
+                        <div class="label-custom">Tanggal</div>
+                        <div class="fw-bold small" th:text="${trx.tanggalTransaksi}">-</div>
+                    </div>
+                    <div class="col-6 mb-2">
+                        <div class="label-custom">Durasi</div>
+                        <div class="fw-bold small"><span th:text="${trx.langganan.durasiHari}">0</span> Hari</div>
+                    </div>
+                    <div class="col-6 mb-2">
+                        <div class="label-custom">Metode</div>
+                        <div class="fw-bold small" th:text="${trx.metodePembayaran}">-</div>
+                    </div>
+                    <div class="col-6 mb-2">
+                        <div class="label-custom">Total Bayar</div>
+                        <div class="fw-bold text-maroon">Rp <span th:text="${trx.totalBayar}">0</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
